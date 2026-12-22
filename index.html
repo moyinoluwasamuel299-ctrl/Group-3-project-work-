@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Palm Crest Hotel</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Roboto:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <a href="#home" class="logo"><span>Palm</span>Crest</a>
+      <button class="menu-btn" onclick="toggleNav()" aria-label="Open menu">&#9776;</button>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#team">Team</a>
+        <a href="#rooms">Rooms</a>
+        <a href="#menu">Menus</a>
+        <a href="#events">Events</a>
+        <a href="#contact">Contact</a>
+        <a href="#rooms" class="book-btn">Get Started</a>
+      </nav>
+    </header>
+
+    <div class="hero" id="home">
+      <div class="slide show" style="background-image: url('https://unsplash.com/photos/T6WRDVQBn8M/download?force=true&w=1920')"></div>
+      <div class="slide" style="background-image: url('https://unsplash.com/photos/_Swg04CP0bU/download?force=true&w=1920')"></div>
+      <div class="slide" style="background-image: url('https://unsplash.com/photos/_UYOe8uvoRc/download?force=true&w=1920')"></div>
+      <div class="hero-text">
+        <h1>Rest well by the palms</h1>
+        <p>A quiet hotel in Port Harcourt with good food and comfortable rooms.</p>
+        <a href="#rooms" class="pill gold">View Rooms</a>
+        <a href="#contact" class="pill outline">Contact Us</a>
+      </div>
+      <a href="#about" class="mouse" aria-label="Scroll down"><span></span></a>
+      <div class="dots">
+        <button class="dot on" onclick="showSlide(0)" aria-label="Photo 1"></button>
+        <button class="dot" onclick="showSlide(1)" aria-label="Photo 2"></button>
+        <button class="dot" onclick="showSlide(2)" aria-label="Photo 3"></button>
+      </div>
+    </div>
+
+    <form class="booking" onsubmit="checkDates(event)">
+      <h3>Book Your Stay</h3>
+      <div class="fields">
+        <label>
+          <i class="fa-solid fa-calendar-check"></i>
+          <span>Check in</span>
+          <input type="date" id="checkin" required />
+        </label>
+        <label>
+          <i class="fa-solid fa-calendar-xmark"></i>
+          <span>Check out</span>
+          <input type="date" id="checkout" required />
+        </label>
+        <label>
+          <i class="fa-solid fa-user-group"></i>
+          <span>Guests</span>
+          <select>
+            <option>1 Guest</option>
+            <option selected>2 Guests</option>
+            <option>3 Guests</option>
+            <option>4 Guests</option>
+          </select>
+        </label>
+        <button>Check Availability</button>
+      </div>
+      <p id="bookingMsg"></p>
+    </form>
+
+    <section id="about" class="about">
+      <img src="https://unsplash.com/photos/5-IWJfBLk2k/download?force=true&w=1200" alt="Hotel garden" />
+      <div>
+        <h2>Hello there!</h2>
+        <p>
+          Palm Crest is a small family hotel. Whether you are in town for work, a wedding or a short
+          break, our staff will make sure you feel at home.
+        </p>
+        <a href="#rooms" class="pill">See our rooms</a>
+      </div>
+    </section>
+
+    <section id="team" class="tint">
+      <h2>Our Team</h2>
+      <div class="grid">
+        <div class="staff">
+          <div class="initials">AN</div>
+          <h3>Adaeze Nwosu</h3>
+          <p>General Manager</p>
+        </div>
+
+        <div class="staff">
+          <div class="initials">TB</div>
+          <h3>Tamuno Briggs</h3>
+          <p>Front Desk Lead</p>
+        </div>
+
+        <div class="staff">
+          <div class="initials">IS</div>
+          <h3>Ibrahim Sani</h3>
+          <p>Head Chef</p>
+        </div>
+
+        <div class="staff">
+          <div class="initials">FA</div>
+          <h3>Funke Adeyemi</h3>
+          <p>Events Manager</p>
+        </div>
+
+        <div class="staff">
+          <div class="initials">EO</div>
+          <h3>Emeka Obi</h3>
+          <p>Housekeeping Lead</p>
+        </div>
+
+        <div class="staff">
+          <div class="initials">BG</div>
+          <h3>Boma George</h3>
+          <p>Guest Relations</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="rooms">
+      <h2>Rooms and Suites</h2>
+      <p class="intro">Pick the room that suits you, enter your nights and see the total.</p>
+      <div class="grid">
+        <div class="room">
+          <img src="https://unsplash.com/photos/_Swg04CP0bU/download?force=true&w=1200" alt="Standard Room" />
+          <h3>Standard Room</h3>
+          <p class="price">₦25,000 per night</p>
+          <p>A queen bed, work desk and hot shower.</p>
+          <label>
+            Nights
+            <input type="number" min="1" value="1" />
+          </label>
+          <button onclick="calculateStay(this, 25000)">Calculate Stay</button>
+          <p class="total"></p>
+        </div>
+
+        <div class="room">
+          <img src="https://unsplash.com/photos/GmW4hfTX0ns/download?force=true&w=1200" alt="Deluxe Room" />
+          <h3>Deluxe Room</h3>
+          <p class="price">₦40,000 per night</p>
+          <p>A king bed, balcony and mini fridge.</p>
+          <label>
+            Nights
+            <input type="number" min="1" value="1" />
+          </label>
+          <button onclick="calculateStay(this, 40000)">Calculate Stay</button>
+          <p class="total"></p>
+        </div>
+
+        <div class="room">
+          <img src="https://unsplash.com/photos/-a-OAxBXpv0/download?force=true&w=1200" alt="Suite" />
+          <h3>Suite</h3>
+          <p class="price">₦75,000 per night</p>
+          <p>A bedroom, sitting room and bathtub.</p>
+          <label>
+            Nights
+            <input type="number" min="1" value="1" />
+          </label>
+          <button onclick="calculateStay(this, 75000)">Calculate Stay</button>
+          <p class="total"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="facilities" class="tint">
+      <h2>Facilities</h2>
+      <ul class="facilities">
+        <li>Free Wi-Fi</li>
+        <li>Swimming pool</li>
+        <li>Restaurant and bar</li>
+        <li>24-hour power</li>
+        <li>Secure parking</li>
+        <li>Event hall</li>
+        <li>Laundry service</li>
+        <li>Airport pickup</li>
+      </ul>
+    </section>
+
+    <section class="gallery">
+      <h2>Photos</h2>
+      <p class="intro">Take a look around before you arrive.</p>
+      <div class="slider">
+        <img src="https://unsplash.com/photos/DE9MM2voqKc/download?force=true&w=1200" alt="Hotel photo" id="slide" />
+        <button class="prev" onclick="changePhoto(-1)">&#10094;</button>
+        <button class="next" onclick="changePhoto(1)">&#10095;</button>
+      </div>
+    </section>
+
+    <section id="menu" class="menu">
+      <h2>Our Restaurant Menu</h2>
+      <div class="tabs">
+        <button class="active" onclick="showMenu('food', this)">Food</button>
+        <button onclick="showMenu('desserts', this)">Desserts</button>
+        <button onclick="showMenu('drinks', this)">Drinks</button>
+      </div>
+      <div class="menu-list" id="food">
+        <div>
+          <h3>Jollof Rice and Chicken</h3>
+          <span>₦4,500</span>
+          <p>Smoky party jollof with fried plantain.</p>
+        </div>
+        <div>
+          <h3>Fisherman Soup</h3>
+          <span>₦7,000</span>
+          <p>Fresh fish and prawns, served with garri.</p>
+        </div>
+        <div>
+          <h3>Pounded Yam and Egusi</h3>
+          <span>₦5,000</span>
+          <p>Egusi soup with assorted meat.</p>
+        </div>
+        <div>
+          <h3>Yam and Egg Sauce</h3>
+          <span>₦3,000</span>
+          <p>A breakfast favourite.</p>
+        </div>
+      </div>
+      <div class="menu-list" id="desserts" hidden>
+        <div>
+          <h3>Fruit Salad</h3>
+          <span>₦2,000</span>
+          <p>Pineapple, watermelon and pawpaw.</p>
+        </div>
+        <div>
+          <h3>Coconut Ice Cream</h3>
+          <span>₦2,500</span>
+          <p>Made with fresh coconut.</p>
+        </div>
+      </div>
+      <div class="menu-list" id="drinks" hidden>
+        <div>
+          <h3>Chapman</h3>
+          <span>₦2,000</span>
+          <p>Served cold with cucumber.</p>
+        </div>
+        <div>
+          <h3>Zobo</h3>
+          <span>₦1,200</span>
+          <p>Hibiscus, ginger and pineapple.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews">
+      <h2>People Say</h2>
+      <div class="grid">
+        <div class="review">
+          <div class="circle">CO</div>
+          <p>"The room was clean and quiet, and the fisherman soup was excellent."</p>
+          <p class="guest">Chidi Okafor</p>
+        </div>
+        <div class="review">
+          <div class="circle">AB</div>
+          <p>"Check in was quick and the staff were very polite."</p>
+          <p class="guest">Amina Bello</p>
+        </div>
+        <div class="review">
+          <div class="circle">IH</div>
+          <p>"We held our family event here and everything went smoothly."</p>
+          <p class="guest">Ibiso Hart</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="events" class="tint">
+      <h2>Events</h2>
+      <p class="intro">Dinners and family days you can join this season.</p>
+      <div class="grid">
+        <div class="event">
+          <img src="https://unsplash.com/photos/2U1E1jedY-A/download?force=true&w=1200" alt="New Year's Eve Dinner" />
+          <p><small>31 December 2026</small></p>
+          <h3>New Year's Eve Dinner</h3>
+          <p>A buffet, live band and countdown in the garden.</p>
+        </div>
+
+        <div class="event">
+          <img src="https://unsplash.com/photos/SzkztR7J3os/download?force=true&w=1200" alt="Valentine Weekend" />
+          <p><small>13 February 2027</small></p>
+          <h3>Valentine Weekend</h3>
+          <p>Dinner for two and late checkout.</p>
+        </div>
+
+        <div class="event">
+          <img src="https://unsplash.com/photos/lidGnqePHNs/download?force=true&w=1200" alt="Easter Family Lunch" />
+          <p><small>27 March 2027</small></p>
+          <h3>Easter Family Lunch</h3>
+          <p>Local dishes and games for the children.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Come and See Us</h2>
+      <p class="intro">Ask about a room, a table or an event. Our front desk is open day and night.</p>
+      <div class="info">
+        <div><i class="fa-solid fa-location-dot"></i><h3>Visit</h3><p>12 Palm Avenue, Port Harcourt</p></div>
+        <div><i class="fa-solid fa-phone"></i><h3>Call</h3><p>0800 000 0000</p></div>
+        <div><i class="fa-solid fa-envelope"></i><h3>Write</h3><p>hello@palmcrest.example</p></div>
+      </div>
+      <div class="contact">
+        <div class="contact-photo" style="background-image: url('https://unsplash.com/photos/0G8ajF-LquI/download?force=true&w=1600')">
+          <p>We would love to have you.</p>
+        </div>
+        <form onsubmit="sendMessage(event)">
+          <h3>Send us a message</h3>
+          <input type="text" placeholder="Your name" aria-label="Your name" required />
+          <input type="tel" placeholder="Phone number" aria-label="Phone number" />
+          <input type="email" placeholder="Email address" aria-label="Email address" required />
+          <textarea rows="5" placeholder="How can we help?" aria-label="Message" required></textarea>
+          <button>Send Message</button>
+          <p id="sent"></p>
+        </form>
+      </div>
+    </section>
+
+    <div class="reserve" style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://unsplash.com/photos/FQjUaIMQF3Q/download?force=true&w=1600')">
+      <h2>A lovely place to stay. Reserve now!</h2>
+      <a href="#rooms" class="pill outline">Reserve Now</a>
+    </div>
+
+    <footer>
+      <div class="columns">
+        <div>
+          <a href="#home">About Us</a>
+          <a href="#rooms">Rooms</a>
+          <a href="#facilities">Facilities</a>
+        </div>
+        <div>
+          <a href="#team">Our Team</a>
+          <a href="#menu">Restaurant</a>
+          <a href="#events">Events</a>
+          <a href="#contact">Contact Us</a>
+        </div>
+        <div>
+          <p><i class="fa-solid fa-location-dot"></i> 12 Palm Avenue, Port Harcourt</p>
+          <p><i class="fa-solid fa-phone"></i> 0800 000 0000</p>
+          <p><i class="fa-solid fa-envelope"></i> hello@palmcrest.example</p>
+        </div>
+        <form onsubmit="subscribe(event)">
+          <p>Sign up for our newsletter</p>
+          <div class="news">
+            <input type="email" placeholder="Email..." aria-label="Email" required />
+            <button aria-label="Sign up"><i class="fa-regular fa-paper-plane"></i></button>
+          </div>
+          <p id="subscribed"></p>
+        </form>
+      </div>
+      <div class="bottom">
+        <p>Copyright © 2026 Palm Crest Hotel. All rights reserved.</p>
+        <div class="social">
+          <a href="https://facebook.com" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+          <a href="https://x.com" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://instagram.com" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
