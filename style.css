@@ -689,7 +689,6 @@ nav {
   bottom: 80px;
 }
 
-
 /* contact */
 #contact {
   background: #f3f6f4;
@@ -762,7 +761,6 @@ nav {
   background: #e0b04f;
   color: #111;
 }
-
 
 /* reserve banner and footer */
 .reserve {
@@ -841,7 +839,6 @@ footer i {
   font-size: 20px;
 }
 
-
 @media (max-width: 1100px) {
   .columns {
     grid-template-columns: 1fr 1fr;
@@ -869,7 +866,6 @@ footer i {
 
 }
 
-
 /* header position and underline */
 header {
   padding: 50px 8% 20px;
@@ -895,12 +891,14 @@ header .book-btn {
   header.scrolled {
     padding: 20px 5% 12px;
   }
+
 }
 
 @media (min-width: 1101px) {
   header.scrolled {
     padding: 14px 8%;
   }
+
 }
 
 /* centred header */
@@ -911,6 +909,7 @@ header .book-btn {
     padding-left: calc((100% - 1140px) / 2);
     padding-right: calc((100% - 1140px) / 2);
   }
+
 }
 
 @media (min-width: 1101px) and (max-width: 1220px) {
@@ -919,6 +918,7 @@ header .book-btn {
     padding-left: 3%;
     padding-right: 3%;
   }
+
 }
 
 header a.logo {
@@ -997,21 +997,26 @@ header a.logo {
   .booking {
     margin: -40px 4% 0;
   }
+
   .booking .fields {
     grid-template-columns: 1fr 1fr;
   }
+
 }
 
 @media (max-width: 650px) {
   .booking {
     padding: 20px 14px;
   }
+
   .booking .fields {
     grid-template-columns: 1fr;
   }
+
   .booking .fields button {
     width: 100%;
   }
+
 }
 
 /* facilities */
@@ -1061,7 +1066,9 @@ header a.logo {
   background: #fffdf7;
   color: #333;
   border-radius: 90px 90px 10px 10px;
-  transition: transform 0.3s, box-shadow 0.3s;
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
 }
 
 .amenity-list li::after {
@@ -1103,10 +1110,197 @@ header a.logo {
   .amenity-list {
     grid-template-columns: 1fr 1fr;
   }
+
 }
 
 @media (max-width: 500px) {
   .amenity-list {
     grid-template-columns: 1fr;
   }
+
+}
+
+/* enquiry section */
+#contact.enquiry {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 100px 30px;
+  background: #fff;
+}
+
+.enquiry h2 {
+  margin-bottom: 30px;
+  text-align: left;
+  font-size: 44px;
+  font-weight: 500;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: #a87c2a;
+}
+
+.eyebrow::after {
+  content: "";
+  width: 45px;
+  height: 6px;
+  border-top: 2px solid #e0b04f;
+  border-bottom: 1px solid #e0b04f;
+}
+
+.enquiry form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.enquiry input,
+.enquiry textarea {
+  padding: 20px 25px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: #f3f5f4;
+}
+
+.enquiry input:focus,
+.enquiry textarea:focus {
+  outline: none;
+  border-color: #e0b04f;
+  background: #fff;
+}
+
+.enquiry textarea,
+.enquiry-buttons,
+#sent {
+  grid-column: 1 / -1;
+}
+
+.enquiry-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.enquiry-buttons button {
+  padding: 18px 36px;
+  border: 1px solid #146c4a;
+  border-radius: 0;
+  background: #f7f5ee;
+  color: #146c4a;
+  text-transform: uppercase;
+}
+
+.enquiry-buttons button:hover {
+  background: #146c4a;
+  color: #fff;
+}
+
+.touch {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-top: 25px;
+}
+
+.touch i {
+  flex-shrink: 0;
+  width: 90px;
+  height: 90px;
+  line-height: 90px;
+  text-align: center;
+  font-size: 28px;
+  color: #146c4a;
+  background: #fbf0da;
+}
+
+.touch:hover i {
+  background: #146c4a;
+  color: #e0b04f;
+}
+
+.touch h3 {
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.touch p {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  #contact.enquiry {
+    grid-template-columns: 1fr;
+    padding: 60px 6%;
+  }
+
+  .enquiry h2 {
+    font-size: 34px;
+  }
+
+}
+
+@media (max-width: 550px) {
+  .enquiry form {
+    grid-template-columns: 1fr;
+  }
+
+  .touch {
+    gap: 18px;
+  }
+
+  .touch i {
+    width: 65px;
+    height: 65px;
+    line-height: 65px;
+  }
+
+}
+
+/* footer headings */
+footer h3.logo {
+  margin-bottom: 12px;
+  font-size: 30px;
+  color: #fff;
+}
+
+footer h4 {
+  margin-bottom: 18px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 20px;
+  color: #fff;
+}
+
+.columns {
+  grid-template-columns: 1.5fr 1fr 1.5fr 1.5fr;
+}
+
+.news button:hover {
+  background: none;
+}
+
+.bottom {
+  padding-top: 25px;
+  border-top: 1px solid #333;
+}
+
+@media (max-width: 1100px) {
+  .columns {
+    grid-template-columns: 1fr 1fr;
+  }
+
+}
+
+@media (max-width: 650px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+
 }
